@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+.venv/
+.env
+
+# Airflow
+airflow.cfg
+unittests.cfg
+airflow.db
+unittests.db
+airflow-webserver.pid
+webserver_config.py
+logs/
+files/
+temp/
+data/
