@@ -9,9 +9,9 @@ x-airflow-common: &airflow-common
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
     AIRFLOW__CORE__LOAD_EXAMPLES: "false"
     AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-api-server:8080/execution/
-    AIRFLOW__DAG_PROCESSOR__BUNDLE_REFRESH_CHECK_INTERVAL: "5"
-    AIRFLOW__DAG_PROCESSOR__REFRESH_INTERVAL: "10"
-    AIRFLOW__DAG_PROCESSOR__MIN_FILE_PROCESS_INTERVAL: "5"
+    AIRFLOW__DAG_PROCESSOR__BUNDLE_REFRESH_CHECK_INTERVAL: "5" #What it is: How often (in seconds) the Dag Processor checks if your "DAG Bundle" (the folder containing your code) has changed. If you have a large number of DAGs or a complex DAG structure, you might want to increase this value to reduce the frequency of checks and improve performance. However, setting it too high could delay the detection of changes in your DAGs.
+    AIRFLOW__DAG_PROCESSOR__REFRESH_INTERVAL: "30" # Default is 60 seconds, but we want to refresh more frequently in development #What it is: How often the processor completely refreshes its internal list of available DAG files.
+    AIRFLOW__DAG_PROCESSOR__MIN_FILE_PROCESS_INTERVAL: "30" # Default is 30 seconds, but we want to process files more frequently in development #What it is: The minimum interval (in seconds) between processing the same DAG file. This can help prevent excessive processing of files that change frequently.
     _PIP_ADDITIONAL_REQUIREMENTS: "${_PIP_ADDITIONAL_REQUIREMENTS:-}"
   volumes:
     - ./dags:/opt/airflow/dags
